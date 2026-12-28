@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chapter 4: Worksheet-Based Practice</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+        :root {
+            --bg: #fafaf7;
+            --fg: #1d2433;
+            --mu: #5b6475;
+            --ac: #1f5f8b;
+            --card: #fff;
+            --bd: #dfe3ea;
+            --code: #eef2f7;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+            color-scheme: light
+        }
+
+        @media(prefers-color-scheme:dark) {
+            :root:not([data-theme=light]) {
+                --bg: #13171f;
+                --fg: #e8ebf1;
+                --mu: #98a2b3;
+                --ac: #6cb4e4;
+                --card: #1b212c;
+                --bd: #2c3442;
+                --code: #232b38;
+                color-scheme: dark
+            }
+        }
+
+        :root[data-theme=dark] {
+            --bg: #13171f;
+            --fg: #e8ebf1;
+            --mu: #98a2b3;
+            --ac: #6cb4e4;
+            --card: #1b212c;
+            --bd: #2c3442;
+            --code: #232b38;
+            color-scheme: dark
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--fg);
+            font: 17px/1.65 Georgia, 'Times New Roman', serif
+        }
+
+        nav {
+            position: sticky;
+            top: env(safe-area-inset-top, 0px);
+            background: var(--bg);
+            border-bottom: 1px solid var(--bd);
+            padding: 10px 16px;
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            white-space: nowrap;
+            z-index: 5;
+            font: 14px system-ui, sans-serif;
+            justify-content: center
+        }
+
+        nav a {
+            color: var(--mu);
+            text-decoration: none;
+            padding: 4px 10px;
+            border-radius: 14px
+        }
+
+        nav a:hover {
+            background: var(--code);
+            color: var(--ac)
+        }
+
+        main {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 30px 20px 60px
+        }
+
+        h1 {
+            font-size: clamp(26px, 5vw, 38px);
+            line-height: 1.2;
+            text-align: center;
+            margin: .2em 0
+        }
+
+        .sub {
+            text-align: center;
+            color: var(--mu);
+            margin-bottom: 24px
+        }
+
+        h2 {
+            margin-top: 2.2em;
+            padding-top: .4em;
+            border-top: 2px solid var(--ac);
+            font-size: 24px;
+            scroll-margin-top: 60px
+        }
+
+        h3 {
+            font-size: 18px;
+            margin: 1.2em 0 .2em;
+            color: var(--ac)
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--bd);
+            border-radius: 10px;
+            padding: 12px 18px;
+            margin: 12px 0
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px
+        }
+
+        .grid .card {
+            margin: 0
+        }
+
+        .card h3 {
+            margin-top: 0
+        }
+
+        @media(max-width:560px) {
+            .grid {
+                grid-template-columns: 1fr
+            }
+        }
+
+        pre {
+            background: var(--code);
+            padding: 12px 16px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font: 14px/1.5 ui-monospace, Menlo, monospace
+        }
+
+        code {
+            background: var(--code);
+            padding: 1px 5px;
+            border-radius: 4px;
+            font: .9em ui-monospace, Menlo, monospace
+        }
+
+        .flow {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+            font: 14px system-ui;
+            margin: 12px 0;
+            justify-content: center
+        }
+
+        .flow span {
+            border: 2px solid var(--ac);
+            border-radius: 8px;
+            padding: 6px 10px;
+            background: var(--card)
+        }
+
+        .flow i {
+            color: var(--ac);
+            font-style: normal
+        }
+
+        .tip {
+            background: var(--code);
+            border-left: 4px solid var(--ac);
+            border-radius: 6px;
+            padding: 10px 16px;
+            margin: 14px 0;
+            font-size: 16px
+        }
+
+        .tip b:first-child {
+            display: block;
+            font: 700 12px system-ui;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--ac);
+            margin-bottom: 2px
+        }
+
+        .exq {
+            background: var(--card);
+            border: 1px solid var(--bd);
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin: 14px 0
+        }
+
+        .exq textarea {
+            width: 100%;
+            box-sizing: border-box;
+            min-height: 90px;
+            background: var(--code);
+            color: var(--fg);
+            border: 1px solid var(--bd);
+            border-radius: 8px;
+            padding: 8px;
+            font: 14px/1.5 ui-monospace, Menlo, monospace;
+            margin: 4px 0 10px
+        }
+
+        .btn {
+            font: 14px system-ui;
+            background: var(--ac);
+            color: var(--bg);
+            border: 0;
+            border-radius: 16px;
+            padding: 6px 16px;
+            cursor: pointer
+        }
+
+        .btn:disabled {
+            opacity: .5;
+            cursor: default
+        }
+
+        .msg {
+            font: 14px system-ui;
+            color: var(--mu);
+            margin-left: 8px
+        }
+
+        .sol {
+            margin-top: 12px;
+            border-top: 1px dashed var(--bd);
+            padding-top: 8px
+        }
+
+        .lab {
+            font: 600 13px system-ui;
+            color: var(--mu)
+        }
+
+        nav b {
+            display: none
+        }
+
+        .lab {
+            font: 600 13px system-ui;
+            color: var(--mu);
+            margin: 10px 0 2px
+        }
+
+        .tag {
+            font: 600 12px system-ui;
+            background: var(--code);
+            color: var(--ac);
+            border-radius: 10px;
+            padding: 2px 10px;
+            margin-left: 6px;
+            vertical-align: middle
+        }
+
+        .easy {
+            color: #2e9b57
+        }
+
+        .medium {
+            color: #c98a00
+        }
+
+        .ex {
+            background: var(--card);
+            border: 1px solid var(--bd);
+            border-radius: 10px;
+            padding: 12px 18px;
+            margin: 14px 0
+        }
+
+        .ex h3 {
+            margin-top: 0
+        }
+
+        .rem {
+            color: var(--mu);
+            font-size: 16px
+        }
+
+        @media(min-width:900px) {
+            body {
+                padding-left: 250px
+            }
+
+            nav {
+                position: fixed;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                width: 250px;
+                box-sizing: border-box;
+                flex-direction: column;
+                justify-content: flex-start;
+                gap: 2px;
+                padding: calc(24px + env(safe-area-inset-top, 0px)) 14px 24px;
+                border-bottom: 0;
+                border-right: 1px solid var(--bd);
+                overflow-y: auto;
+                white-space: normal;
+                font-size: 15px
+            }
+
+            nav b {
+                display: block;
+                font: 700 12px system-ui;
+                letter-spacing: .08em;
+                text-transform: uppercase;
+                color: var(--ac);
+                padding: 0 10px 10px
+            }
+
+            nav a {
+                border-radius: 8px;
+                padding: 7px 10px
+            }
+
+            h2 {
+                scroll-margin-top: 20px
+            }
+        }
+
+        .hard {
+            color: #c0392b
+        }
+
+        nav b {
+            display: none
+        }
+
+        .lab {
+            font: 600 13px system-ui;
+            color: var(--mu);
+            margin: 10px 0 2px
+        }
+
+        .tag {
+            font: 600 12px system-ui;
+            background: var(--code);
+            color: var(--ac);
+            border-radius: 10px;
+            padding: 2px 10px;
+            margin-left: 6px;
+            vertical-align: middle
+        }
+
+        .easy {
+            color: #2e9b57
+        }
+
+        .medium {
+            color: #c98a00
+        }
+
+        .hard {
+            color: #c0392b
+        }
+
+        .ex {
+            background: var(--card);
+            border: 1px solid var(--bd);
+            border-radius: 10px;
+            padding: 12px 18px;
+            margin: 14px 0
+        }
+
+        .ex h3 {
+            margin-top: 0
+        }
+
+        .rem {
+            color: var(--mu)
+        }
+
+        @media(min-width:900px) {
+            body {
+                padding-left: 250px
+            }
+
+            nav {
+                position: fixed;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                width: 250px;
+                box-sizing: border-box;
+                flex-direction: column;
+                justify-content: flex-start;
+                gap: 2px;
+                padding: calc(24px + env(safe-area-inset-top, 0px)) 14px 24px;
+                border-bottom: 0;
+                border-right: 1px solid var(--bd);
+                overflow-y: auto;
+                white-space: normal;
+                font-size: 15px
+            }
+
+            nav b {
+                display: block;
+                font: 700 12px system-ui;
+                letter-spacing: .08em;
+                text-transform: uppercase;
+                color: var(--ac);
+                padding: 0 10px 10px
+            }
+
+            nav a {
+                border-radius: 8px;
+                padding: 7px 10px
+            }
+
+            h2 {
+                scroll-margin-top: 20px
+            }
+        }
+    
+.ex h3 .tag{white-space:nowrap}.sn{margin:0 0 6px}.sn pre{margin:2px 0 8px}.ok{border-left:4px solid #2e9b57}.ex p code,.ex li code{overflow-wrap:anywhere}
+.types{display:flex;flex-wrap:wrap;gap:8px;font:14px system-ui;color:var(--mu);margin:0 0 4px}
+@media(max-width:899px){nav{justify-content:flex-start}h2{scroll-margin-top:60px}}
+@media print{nav{display:none}body{padding:0!important}}
+</style>
+</head>
+<body>
+<nav><b>Chapter 4 Worksheet practice</b><a href="#A">Part A: One-Dimensional Arrays</a><a href="#B">Part B: Two- and Three-Dimensional Arrays</a><a href="#C">Part C: C-Strings</a><a href="#D">Part D: The C++ String Type</a></nav>
+<main>
+<h1 style="font-size:xx-large;margin-bottom:.6em">Fundamentals of Programming I</h1>
+<h2 style="text-align:center;margin:0 0 .8em">Chapter 4 - Arrays and Strings<br>Worksheet-Based Practice Exercises</h2>
+<div class="tip"><b>About this practice set</b>This worksheet has 37 selected practical exercises: <b style="all:unset;font-weight:700">25</b> programs to write, <b style="all:unset;font-weight:700">6</b> outputs to predict and <b style="all:unset;font-weight:700">6</b> sets of bugs to find and fix. The three types are mixed in every part. Work through <b style="all:unset;font-weight:700">Part A</b> first, then <b style="all:unset;font-weight:700">Parts B, C and D</b>. Short pieces of code belong inside <code>main</code>. Use C++14.</div>
+<h2 id="A">Part A: One-Dimensional Arrays</h2><p class="rem">Section 4.4.1: declaring, initializing, reading, changing, copying and comparing lists of values.</p><div class="ex write" id="q1"><h3>Q#1. Declare, initialize and measure<span class="tag easy">Easy</span></h3><p>Declare these three arrays. (1) <code>voltage</code>: 100 decimal numbers, with no starting values. (2) <code>years</code>: the integers 2019, 2021, 2022 and 2026, without writing the length. (3) <code>codes</code>: 15 characters, of which only the first three are given: f, j and m. Print the length and the size in bytes of each array, and the last element of <code>years</code>.</p><div class="lab">Test data</div><ul><li>No input → lengths 100, 4 and 15; sizes 800, 16 and 15 bytes; last year 2026</li></ul><p class="rem"><b>Hint:</b> The length is <code>sizeof(array) / sizeof(array[0])</code>. The last index is length - 1.</p></div><div class="ex predict" id="q2"><h3>Q#2. Predict the output: A partly filled array<span class="tag easy">Easy</span></h3><pre>int a[5] = {2, 4, 6};
+a[3] = a[0] + a[2];
+a[1]++;
+int sum = 0;
+for (int i = 0; i &lt; 5; i++)
+    sum += a[i];
+cout &lt;&lt; a[1] &lt;&lt; " " &lt;&lt; a[3] &lt;&lt; " " &lt;&lt; a[4] &lt;&lt; " " &lt;&lt; sum &lt;&lt; endl;</pre><p class="rem">Write down exactly what you think it prints, then check on the <a href="Ch4_Worksheet_Solutions.html" style="color:var(--ac)">solutions page</a>.</p></div><div class="ex debug" id="q3"><h3>Q#3. Find and fix the bugs: Declaring and initializing arrays<span class="tag easy">Easy</span></h3><p>Each snippet below has one mistake. Say what is wrong and how to fix it.</p><div class="sns two"><div class="sn"><p class="lab">(a)</p><pre>int marks[3] = {47, 89, 63, 78};</pre></div><div class="sn"><p class="lab">(b)</p><pre>int marks[];</pre></div><div class="sn"><p class="lab">(c)</p><pre>int marks[3];
+marks = {52, 63, 78};</pre></div><div class="sn"><p class="lab">(d)</p><pre>int n;
+cin &gt;&gt; n;
+int marks[n];</pre></div><div class="sn"><p class="lab">(e)</p><pre>double price[3] = (2.5, 4.0, 7.5);</pre></div></div></div><div class="ex write" id="q4"><h3>Q#4. Average and above average<span class="tag medium">Medium</span></h3><p>Read how many employees there are, n (1 to 10), and then their n salaries. Print the total, the average, and how many employees earn more than the average. If n is not from 1 to 10, print <code>Invalid count</code>.</p><div class="lab">Test data</div><ul><li>n = 5, salaries 4500 6200 3800 7100 5200 → total 26800, average 5360, 2 above average</li><li>n = 1, salary 4000 → total 4000, average 4000, 0 above average</li><li>n = 11 → invalid count</li></ul><p class="rem"><b>Hint:</b> You need two loops, because the average is known only after all salaries are read. Loop to <code>n</code>, not to 10.</p></div><div class="ex write" id="q5"><h3>Q#5. Highest and lowest with their positions<span class="tag medium">Medium</span></h3><p>Read 6 temperatures. Print the highest and the lowest value, and the index of each.</p><div class="lab">Test data</div><ul><li>12 8 30 4 19 9 → highest 30 at index 2, lowest 4 at index 3</li><li>-5 -2 -9 -7 -3 -4 → highest -2 at index 1, lowest -9 at index 2</li></ul><p class="rem"><b>Hint:</b> Remember only the index of the highest and of the lowest. Both start at index 0, not at the value 0.</p></div><div class="ex predict" id="q6"><h3>Q#6. Predict the output: Changing an array inside a loop<span class="tag medium">Medium</span></h3><pre>int v[5] = {1, 2, 3, 4, 5};
+for (int i = 1; i &lt; 5; i++)
+    v[i] = v[i] + v[i - 1];
+for (int i = 4; i &gt;= 0; i -= 2)
+    cout &lt;&lt; v[i] &lt;&lt; " ";
+cout &lt;&lt; endl;</pre><p class="rem"><b>Hint:</b> Write the whole array again after every step of the first loop.</p><p class="rem">Write down exactly what you think it prints, then check on the <a href="Ch4_Worksheet_Solutions.html" style="color:var(--ac)">solutions page</a>.</p></div><div class="ex write" id="q7"><h3>Q#7. Find the price of an item<span class="tag medium">Medium</span></h3><p>Two arrays hold 5 item codes (101, 205, 150, 300, 410) and their prices (45, 120, 18, 75, 60). Read a code and print the price of that item, or <code>Not found</code>. Stop the search when the code is found.</p><div class="lab">Test data</div><ul><li>150 → price 18</li><li>410 → price 60</li><li>999 → not found</li></ul><p class="rem"><b>Hint:</b> Start with <code>position = -1</code> and change it only when you find the code.</p></div><div class="ex debug" id="q8"><h3>Q#8. Find and fix the bugs: Loops, copying and comparing<span class="tag medium">Medium</span></h3><p>All the snippets start with <code>int a[5] = {4, 7, 1, 9, 3}, b[5] = {4, 7, 1, 9, 3};</code>. Say what is wrong and how to fix it.</p><div class="sns two"><div class="sn"><p class="lab">(a)</p><pre>for (int i = 0; i &lt;= 5; i++)
+    cout &lt;&lt; a[i] &lt;&lt; " ";</pre></div><div class="sn"><p class="lab">(b)</p><pre>int total;
+for (int i = 0; i &lt; 5; i++)
+    total += a[i];</pre></div><div class="sn"><p class="lab">(c)</p><pre>int lowest = 0;
+for (int i = 0; i &lt; 5; i++)
+    if (a[i] &lt; lowest)
+        lowest = a[i];</pre></div><div class="sn"><p class="lab">(d)</p><pre>b = a;          // copy a into b</pre></div><div class="sn"><p class="lab">(e)</p><pre>if (a == b)
+    cout &lt;&lt; "Same";</pre></div></div><p class="rem"><b>Hint:</b> Only one snippet does not compile. The others compile but do the wrong thing.</p></div><div class="ex write" id="q9"><h3>Q#9. Reversed copy<span class="tag easy">Easy</span></h3><p>Read 5 integers into an array. Copy them into a second array in reverse order and print the second array. Then compare the two arrays and print <code>Same</code> or <code>Different</code>.</p><div class="lab">Test data</div><ul><li>40 25 60 12 80 → 80 12 60 25 40, different</li><li>1 2 3 2 1 → 1 2 3 2 1, same</li></ul><p class="rem"><b>Hint:</b> Element <code>i</code> goes to index <code>LENGTH - 1 - i</code>. For the comparison, start with <code>same = true</code> and look for a difference.</p></div><div class="ex write" id="q10"><h3>Q#10. Shift and rotate<span class="tag medium">Medium</span></h3><p>Read 7 integers and a number k (0 to 7). Print the list twice: first <b>shifted</b> left by k places (the empty places become 0), then <b>rotated</b> left by k places (the elements that leave on the left come back on the right). Do not change the first array.</p><div class="lab">Test data</div><ul><li>1 2 3 4 5 6 7 and k = 3 → shifted 4 5 6 7 0 0 0, rotated 4 5 6 7 1 2 3</li><li>5 8 2 9 4 1 6 and k = 0 → both lists stay the same</li></ul><p class="rem"><b>Hint:</b> The new element <code>i</code> comes from index <code>i + k</code>. For the rotation, <code>(i + k) % LENGTH</code> returns to the start of the array.</p></div><div class="ex write" id="q11"><h3>Q#11. Visitors at a school event<span class="tag medium">Medium</span></h3><p>Read the type of each visitor into an array for at most 50 visitors: 1 = infant, 2 = child, 3 = teenager, 4 = adult. A negative number ends the input. For any other number, print <code>Not valid</code> and do not store it. At the end, print how many visitors of each type came.</p><div class="lab">Test data</div><ul><li>1 4 2 7 4 4 3 -1 → 7 is not valid; 1 infant, 1 child, 1 teenager, 3 adults</li><li>-1 → all four counts are 0</li></ul><p class="rem"><b>Hint:</b> Use a second array of four counters. A visitor of type <code>t</code> belongs to <code>count[t - 1]</code>.</p></div><div class="ex write" id="q12"><h3>Q#12. Deviation, variance and standard deviation<span class="tag hard">Hard</span></h3><p>Read n (1 to 50) and then n marks. Store the deviation of each mark (mark - mean) in a second array. Print each mark with its deviation, then the mean, the variance (the sum of the squared deviations divided by n) and the standard deviation. Finally, print how many marks are within one standard deviation of the mean.</p><div class="lab">Test data</div><ul><li>n = 5, marks 55 65 70 75 85 → mean 70, variance 100, standard deviation 10, 3 marks within</li><li>n = 1, mark 60 → mean 60, variance 0, standard deviation 0, 1 mark within</li></ul><p class="rem"><b>Hint:</b> The standard deviation is the square root of the variance: use <code>sqrt</code> from <code>&lt;cmath&gt;</code>. A mark is within one standard deviation when its deviation is from <code>-sd</code> to <code>sd</code>.</p></div><h2 id="B">Part B: Two- and Three-Dimensional Arrays</h2><p class="rem">Sections 4.4.2 and 4.4.3: tables with rows and columns, nested loops, and groups of tables.</p><div class="ex write" id="q13"><h3>Q#13. Totals of a sales table<span class="tag easy">Easy</span></h3><p>The units sold of 3 products in 4 weeks are 120 90 100 110, then 80 70 95 85, then 150 140 160 155. Store them in a 3 × 4 array in the declaration. Print the table, then the total of each product (row) and of each week (column).</p><div class="lab">Test data</div><ul><li>No input → product totals 420, 330, 605; week totals 350, 300, 355, 350</li></ul><p class="rem"><b>Hint:</b> For the week totals, make the column the outer loop. Set the total back to 0 before each new row or column.</p></div><div class="ex predict" id="q14"><h3>Q#14. Predict the output: Rows and columns<span class="tag medium">Medium</span></h3><pre>int t[2][3] = {{1, 2}, {4, 5, 6}};
+t[0][2] = t[1][0] + t[0][1];
+for (int j = 0; j &lt; 3; j++) {
+    for (int i = 0; i &lt; 2; i++)
+        cout &lt;&lt; t[i][j] &lt;&lt; " ";
+    cout &lt;&lt; endl;
+}</pre><p class="rem"><b>Hint:</b> Draw the table first. Which index changes faster?</p><p class="rem">Write down exactly what you think it prints, then check on the <a href="Ch4_Worksheet_Solutions.html" style="color:var(--ac)">solutions page</a>.</p></div><div class="ex write" id="q15"><h3>Q#15. Largest value in a table<span class="tag medium">Medium</span></h3><p>Read a table of integers with 3 rows and 4 columns. Print the largest value with its row and column index. If it appears more than once, give the first position.</p><div class="lab">Test data</div><ul><li>16 22 99 4 / 18 -258 4 101 / 5 98 105 6 → 105 at row 2, column 2</li><li>-8 -3 -9 -7 / -3 -6 -5 -4 / -9 -9 -9 -9 → -3 at row 0, column 1</li></ul><p class="rem"><b>Hint:</b> Remember two indexes: the row and the column of the largest value so far.</p></div><div class="ex debug" id="q16"><h3>Q#16. Find and fix the bugs: Working with tables<span class="tag medium">Medium</span></h3><p>All the snippets start with <code>int t[2][3] = {{1, 2, 3}, {4, 5, 6}};</code>. Say what is wrong and how to fix it.</p><div class="sns two"><div class="sn"><p class="lab">(a)</p><pre>int u[2][] = {{1, 2}, {3, 4}};</pre></div><div class="sn"><p class="lab">(b)</p><pre>cout &lt;&lt; t[1, 2];</pre></div><div class="sn"><p class="lab">(c)</p><pre>for (int i = 0; i &lt; 3; i++)
+    for (int j = 0; j &lt; 2; j++)
+        cout &lt;&lt; t[i][j] &lt;&lt; " ";</pre></div><div class="sn"><p class="lab">(d)</p><pre>int total = 0;
+for (int i = 0; i &lt; 2; i++) {
+    for (int j = 0; j &lt; 3; j++)
+        total += t[i][j];
+    cout &lt;&lt; "Row total: " &lt;&lt; total;
+}</pre></div><div class="sn"><p class="lab">(e)</p><pre>int u[2][3];
+u = t;</pre></div></div><p class="rem"><b>Hint:</b> Two of the snippets do not compile.</p></div><div class="ex write" id="q17"><h3>Q#17. Diagonals and the upper half<span class="tag medium">Medium</span></h3><p>Read a table with 4 rows and 4 columns. Print the sum of the left diagonal (top left to bottom right) and of the right diagonal (top right to bottom left). Then print only the upper half: the left diagonal and everything to the right of it.</p><div class="lab">Test data</div><ul><li>2 3 1 5 / 7 1 5 3 / 2 5 7 8 / 0 1 5 6 → left 16, right 15; upper half 2 3 1 5 / 1 5 3 / 7 8 / 6</li></ul><p class="rem"><b>Hint:</b> On the left diagonal both indexes are equal. On the right diagonal the column is <code>N - 1 - i</code>. In the upper half, <code>j</code> starts at <code>i</code>.</p></div><div class="ex write" id="q18"><h3>Q#18. Sum and transpose of matrices<span class="tag medium">Medium</span></h3><p>Read two matrices A and B, each with 2 rows and 3 columns. Store and print their sum. Then store and print the <b>transpose</b> of A: a matrix in which the rows of A become the columns.</p><div class="lab">Test data</div><ul><li>A = 1 2 3 / 4 5 6 and B = 10 20 30 / 40 50 60 → sum 11 22 33 / 44 55 66; transpose 1 4 / 2 5 / 3 6</li></ul><p class="rem"><b>Hint:</b> The transpose has 3 rows and 2 columns. Element <code>a[i][j]</code> goes to <code>transpose[j][i]</code>.</p></div><div class="ex write" id="q19"><h3>Q#19. Matrix multiplication<span class="tag hard">Hard</span></h3><p>Read two 3 × 3 matrices A and B, and print the matrix A × B. Element (i, j) of the result is row i of A times column j of B: multiply the pairs and add them.</p><div class="lab">Test data</div><ul><li>A = 1 2 3 / -1 0 3 / 7 4 1 and B = 3 1 3 / -1 0 -2 / 0 4 1 → 1 13 2 / -3 11 0 / 17 11 14</li><li>A = 1 2 3 / 4 5 6 / 7 8 9 and B = 1 0 0 / 0 1 0 / 0 0 1 → the result is A</li></ul><p class="rem"><b>Hint:</b> You need three nested loops. The third loop adds <code>a[i][k] * b[k][j]</code>.</p></div><div class="ex write" id="q20"><h3>Q#20. Sales of two shops<span class="tag medium">Medium</span></h3><p>Two shops each sell 2 products during 3 days. Read all 12 numbers into a three-dimensional array: first shop 1 (product 1, then product 2), then shop 2. Print the total of each shop and the total of all sales on day 1.</p><div class="lab">Test data</div><ul><li>Shop 1 = 5 6 7 / 1 2 3 and shop 2 = 4 4 4 / 10 0 5 → shop totals 24 and 27, day 1 total 20</li></ul><p class="rem"><b>Hint:</b> Use the order <code>sales[shop][product][day]</code> and three nested loops. For day 1 the last index is always 0.</p></div><h2 id="C">Part C: C-Strings</h2><p class="rem">Sections 4.5.3 to 4.5.5: the null character, reading a line, arrays of C-strings, and the library functions.</p><div class="ex write" id="q21"><h3>Q#21. Walk along a text<span class="tag easy">Easy</span></h3><p>Declare <code>char item[20] = "Cooking oil";</code>. Without <code>strlen</code>, print its length, how many times the letter o appears, and its first and last characters.</p><div class="lab">Test data</div><ul><li>No input → length 11, the letter o 3 times, first C, last l</li></ul><p class="rem"><b>Hint:</b> Move along the array until you meet the null character. The last character is at index length - 1.</p></div><div class="ex predict" id="q22"><h3>Q#22. Predict the output: Size, length and the null character<span class="tag easy">Easy</span></h3><pre>char title[] = "Titanic";
+title[3] = title[1];
+cout &lt;&lt; title &lt;&lt; " " &lt;&lt; sizeof(title) &lt;&lt; " " &lt;&lt; strlen(title) &lt;&lt; endl;
+title[3] = '\0';
+cout &lt;&lt; title &lt;&lt; " " &lt;&lt; sizeof(title) &lt;&lt; " " &lt;&lt; strlen(title) &lt;&lt; endl;</pre><p class="rem">Write down exactly what you think it prints, then check on the <a href="Ch4_Worksheet_Solutions.html" style="color:var(--ac)">solutions page</a>.</p></div><div class="ex debug" id="q23"><h3>Q#23. Find and fix the bugs: Declaring and initializing C-strings<span class="tag easy">Easy</span></h3><p>Each snippet below has one mistake. Say what is wrong and how to fix it.</p><div class="sns two"><div class="sn"><p class="lab">(a)</p><pre>char city = "Adama";</pre></div><div class="sn"><p class="lab">(b)</p><pre>char city[5] = "Adama";</pre></div><div class="sn"><p class="lab">(c)</p><pre>char city[20];
+city = "Adama";</pre></div><div class="sn"><p class="lab">(d)</p><pre>char word[] = {'H', 'i'};
+cout &lt;&lt; word;</pre></div><div class="sn"><p class="lab">(e)</p><pre>char word[5] = {"H", "i", "!"};</pre></div></div><p class="rem"><b>Hint:</b> Four snippets do not compile. One compiles but prints strange characters.</p></div><div class="ex write" id="q24"><h3>Q#24. A number, then a line of text<span class="tag medium">Medium</span></h3><p>Read a quantity, then an item name that may contain spaces, then a pack size (one word). Build the label <code>name - pack</code> in one array with <code>strcpy</code> and <code>strcat</code>. Print the label, its length and the quantity.</p><div class="lab">Test data</div><ul><li>12, Cooking oil and 5L → label Cooking oil - 5L, length 16, quantity 12</li><li>3, Sugar and 1kg → label Sugar - 1kg, length 11, quantity 3</li></ul><p class="rem"><b>Hint:</b> After <code>cin &gt;&gt; quantity</code> the newline is still waiting. Remove it with <code>cin.ignore</code> before <code>cin.getline</code>.</p></div><div class="ex write" id="q25"><h3>Q#25. What is in the text?<span class="tag medium">Medium</span></h3><p>Read a line of text (at most 99 characters). Count and print the vowels, the consonants, the digits, the spaces and the other characters.</p><div class="lab">Test data</div><ul><li>Room 12, Block B! → 3 vowels, 7 consonants, 2 digits, 3 spaces, 2 others</li><li>AEIOU → 5 vowels and 0 of everything else</li></ul><p class="rem"><b>Hint:</b> Use <code>isalpha</code> and <code>isdigit</code> from <code>&lt;cctype&gt;</code>. Change the letter with <code>tolower</code> first, so you test only five vowels.</p></div><div class="ex write" id="q26"><h3>Q#26. Reverse a word<span class="tag medium">Medium</span></h3><p>Read a word of at most 29 letters. Store it backwards in a second array and print that array. Then say whether the word is a palindrome (the same in both directions).</p><div class="lab">Test data</div><ul><li>noon → noon, palindrome</li><li>payroll → lloryap, not a palindrome</li></ul><p class="rem"><b>Hint:</b> Do not forget the null character at the end of the second array. Compare the two arrays with <code>strcmp</code>.</p></div><div class="ex predict" id="q27"><h3>Q#27. Predict the output: Copy, join and compare<span class="tag medium">Medium</span></h3><pre>char a[20] = "tea";
+char b[20];
+strcpy(b, a);
+strcat(b, "pot");
+cout &lt;&lt; b &lt;&lt; " " &lt;&lt; strlen(b) &lt;&lt; endl;
+if (strcmp(a, b) &lt; 0)
+    cout &lt;&lt; a &lt;&lt; " comes first" &lt;&lt; endl;
+char names[3][10] = {"Abebe", "Sara", "Hanna"};
+cout &lt;&lt; names[1] &lt;&lt; " " &lt;&lt; names[2][0] &lt;&lt; " " &lt;&lt; strlen(names[0]) &lt;&lt; endl;</pre><p class="rem">Write down exactly what you think it prints, then check on the <a href="Ch4_Worksheet_Solutions.html" style="color:var(--ac)">solutions page</a>.</p></div><div class="ex debug" id="q28"><h3>Q#28. Find and fix the bugs: Reading, copying and comparing C-strings<span class="tag medium">Medium</span></h3><p>All the snippets start with <code>char a[20] = "tea", b[20] = "tea";</code>. Say what is wrong and how to fix it.</p><div class="sns two"><div class="sn"><p class="lab">(a)</p><pre>char city[30];
+cin &gt;&gt; city;     // user: Addis Ababa</pre></div><div class="sn"><p class="lab">(b)</p><pre>int age;
+char name[30];
+cin &gt;&gt; age;
+cin.getline(name, 30);</pre></div><div class="sn"><p class="lab">(c)</p><pre>if (a == b)
+    cout &lt;&lt; "Same";</pre></div><div class="sn"><p class="lab">(d)</p><pre>if (strcmp(a, b))
+    cout &lt;&lt; "Same";</pre></div><div class="sn"><p class="lab">(e)</p><pre>char small[5];
+strcpy(small, "coffee");</pre></div></div><p class="rem"><b>Hint:</b> All of them compile. What does each one do when it runs?</p></div><div class="ex write" id="q29"><h3>Q#29. Compare without upper and lower case<span class="tag medium">Medium</span></h3><p>Read two words (at most 29 letters each). Print the first word in upper case. Then compare the words so that <code>Hawassa</code> and <code>HAWASSA</code> are the same: print <code>Same</code>, or the word that comes first in the alphabet.</p><div class="lab">Test data</div><ul><li>Hawassa and HAWASSA → HAWASSA, same</li><li>jimma and Adama → JIMMA, first is Adama</li></ul><p class="rem"><b>Hint:</b> Make an upper case copy of each word with <code>toupper</code>, one letter at a time. Compare the copies and print the originals.</p></div><div class="ex write" id="q30"><h3>Q#30. Three login attempts<span class="tag medium">Medium</span></h3><p>The stored user name is <code>abebe</code> and the stored password is <code>Fop-2026</code>. Read a user name and a password at most 3 times. Print <code>Wrong</code> after each failure. Print <code>Welcome</code> when both are correct, or <code>Account locked</code> after three failures.</p><div class="lab">Test data</div><ul><li>abebe fop, then abebe Fop-2026 → Wrong once, then Welcome</li><li>Three wrong attempts → Wrong three times, then Account locked</li></ul><p class="rem"><b>Hint:</b> Both <code>strcmp</code> results must be 0. Use a <code>bool</code> variable to stop the loop.</p></div><div class="ex write" id="q31"><h3>Q#31. Longest name and first name<span class="tag medium">Medium</span></h3><p>Read the full names of 4 students into an array of C-strings. Print the longest name and the name that comes first in the alphabet.</p><div class="lab">Test data</div><ul><li>Sara Ali, Bekele Tadesse, Hanna Girma, Abel Tesfaye → longest Bekele Tadesse, first Abel Tesfaye</li></ul><p class="rem"><b>Hint:</b> It is the highest and lowest problem again. Remember an index, and compare with <code>strlen</code> and <code>strcmp</code>.</p></div><div class="ex write" id="q32"><h3>Q#32. One word on each line<span class="tag hard">Hard</span></h3><p>Read a line of text (at most 99 characters). Print each word on its own line, without spaces, digits and special characters. At the end print the number of words. A word is a group of letters.</p><div class="lab">Test data</div><ul><li>Hello, class! Ready for C-strings? → Hello / class / Ready / for / C / strings; 6 words</li><li>Two spaces, one, two spaces, two → one / two; 2 words</li></ul><p class="rem"><b>Hint:</b> Print every letter. A word ends at a letter when the <b>next</b> character is not a letter. The null character is not a letter either.</p></div><h2 id="D">Part D: The C++ String Type</h2><p class="rem">Section 4.5.6: <code>string</code> variables, their operators and functions, and arrays of strings.</p><div class="ex write" id="q33"><h3>Q#33. Initials of a name<span class="tag easy">Easy</span></h3><p>Read a full name of two words into a <code>string</code> variable. Print its length, the index of the space, and the initials in the form <code>A.K.</code></p><div class="lab">Test data</div><ul><li>Abebe Kebede → length 12, space at index 5, initials A.K.</li><li>Sara Ali → length 8, space at index 4, initials S.A.</li></ul><p class="rem"><b>Hint:</b> Read with <code>getline(cin, name)</code>. <code>find</code> gives the index of the space, and the second initial comes right after it.</p></div><div class="ex predict" id="q34"><h3>Q#34. Predict the output: String operators and functions<span class="tag medium">Medium</span></h3><pre>string s = "Abebe";
+string t = s;
+s += " Kebede";
+t[0] = 'a';
+cout &lt;&lt; s &lt;&lt; " " &lt;&lt; s.length() &lt;&lt; endl;
+cout &lt;&lt; s.substr(6, 3) &lt;&lt; " " &lt;&lt; s.find("be") &lt;&lt; endl;
+if (t == "Abebe")
+    cout &lt;&lt; "equal" &lt;&lt; endl;
+else
+    cout &lt;&lt; t &lt;&lt; endl;</pre><p class="rem">Write down exactly what you think it prints, then check on the <a href="Ch4_Worksheet_Solutions.html" style="color:var(--ac)">solutions page</a>.</p></div><div class="ex debug" id="q35"><h3>Q#35. Find and fix the bugs: Using string variables<span class="tag medium">Medium</span></h3><p>Each snippet below has one mistake. Say what is wrong and how to fix it.</p><div class="sns two"><div class="sn"><p class="lab">(a)</p><pre>string s = "Good " + "morning";</pre></div><div class="sn"><p class="lab">(b)</p><pre>string s = 'Adama';</pre></div><div class="sn"><p class="lab">(c)</p><pre>string name;     // user: Sara Ali
+cin &gt;&gt; name;</pre></div><div class="sn"><p class="lab">(d)</p><pre>string s = "Adama";
+if (s.find("Ad"))
+    cout &lt;&lt; "Found";</pre></div><div class="sn"><p class="lab">(e)</p><pre>string s = "Adama";
+for (int i = 0; i &lt;= 5; i++)
+    s[i] = '*';</pre></div></div></div><div class="ex write" id="q36"><h3>Q#36. Telephone number<span class="tag medium">Medium</span></h3><p>Read a telephone number in the form <code>(011) 551-7700</code> into a string. Use a loop to collect only the digits in a second string. If there are exactly 10 digits, print the area code (the first 3) and the number (the last 7). If not, print <code>Not valid</code>.</p><div class="lab">Test data</div><ul><li>(011) 551-7700 → area code 011, number 5517700</li><li>(011) 551 → not valid</li></ul><p class="rem"><b>Hint:</b> Start with an empty string and add each digit with <code>+=</code>. Then use <code>substr</code>.</p></div><div class="ex write" id="q37"><h3>Q#37. Class results<span class="tag hard">Hard</span></h3><p>Read the full names and the marks of 3 students into two arrays. Print each name with its grade: A from 85, B from 70, C from 50, and F below 50. Then print the name of the best student and the names of all students above the class average.</p><div class="lab">Test data</div><ul><li>Sara Ali 90, Abel Tesfaye 48, Hanna Girma 75 → grades A, F, B; best Sara Ali; above average Sara Ali and Hanna Girma</li></ul><p class="rem"><b>Hint:</b> The name and the mark of one student have the same index. After each mark, remove the newline before you read the next name.</p></div>
+</main>
+</body>
+</html>

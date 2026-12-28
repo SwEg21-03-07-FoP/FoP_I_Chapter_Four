@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chapter 4: Worksheet-Based Practice - Solutions</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+        :root {
+            --bg: #fafaf7;
+            --fg: #1d2433;
+            --mu: #5b6475;
+            --ac: #1f5f8b;
+            --card: #fff;
+            --bd: #dfe3ea;
+            --code: #eef2f7;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+            color-scheme: light
+        }
+
+        @media(prefers-color-scheme:dark) {
+            :root:not([data-theme=light]) {
+                --bg: #13171f;
+                --fg: #e8ebf1;
+                --mu: #98a2b3;
+                --ac: #6cb4e4;
+                --card: #1b212c;
+                --bd: #2c3442;
+                --code: #232b38;
+                color-scheme: dark
+            }
+        }
+
+        :root[data-theme=dark] {
+            --bg: #13171f;
+            --fg: #e8ebf1;
+            --mu: #98a2b3;
+            --ac: #6cb4e4;
+            --card: #1b212c;
+            --bd: #2c3442;
+            --code: #232b38;
+            color-scheme: dark
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--fg);
+            font: 17px/1.65 Georgia, 'Times New Roman', serif
+        }
+
+        nav {
+            position: sticky;
+            top: env(safe-area-inset-top, 0px);
+            background: var(--bg);
+            border-bottom: 1px solid var(--bd);
+            padding: 10px 16px;
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            white-space: nowrap;
+            z-index: 5;
+            font: 14px system-ui, sans-serif;
+            justify-content: center
+        }
+
+        nav a {
+            color: var(--mu);
+            text-decoration: none;
+            padding: 4px 10px;
+            border-radius: 14px
+        }
+
+        nav a:hover {
+            background: var(--code);
+            color: var(--ac)
+        }
+
+        main {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 30px 20px 60px
+        }
+
+        h1 {
+            font-size: clamp(26px, 5vw, 38px);
+            line-height: 1.2;
+            text-align: center;
+            margin: .2em 0
+        }
+
+        .sub {
+            text-align: center;
+            color: var(--mu);
+            margin-bottom: 24px
+        }
+
+        h2 {
+            margin-top: 2.2em;
+            padding-top: .4em;
+            border-top: 2px solid var(--ac);
+            font-size: 24px;
+            scroll-margin-top: 60px
+        }
+
+        h3 {
+            font-size: 18px;
+            margin: 1.2em 0 .2em;
+            color: var(--ac)
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--bd);
+            border-radius: 10px;
+            padding: 12px 18px;
+            margin: 12px 0
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px
+        }
+
+        .grid .card {
+            margin: 0
+        }
+
+        .card h3 {
+            margin-top: 0
+        }
+
+        @media(max-width:560px) {
+            .grid {
+                grid-template-columns: 1fr
+            }
+        }
+
+        pre {
+            background: var(--code);
+            padding: 12px 16px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font: 14px/1.5 ui-monospace, Menlo, monospace
+        }
+
+        code {
+            background: var(--code);
+            padding: 1px 5px;
+            border-radius: 4px;
+            font: .9em ui-monospace, Menlo, monospace
+        }
+
+        .flow {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+            font: 14px system-ui;
+            margin: 12px 0;
+            justify-content: center
+        }
+
+        .flow span {
+            border: 2px solid var(--ac);
+            border-radius: 8px;
+            padding: 6px 10px;
+            background: var(--card)
+        }
+
+        .flow i {
+            color: var(--ac);
+            font-style: normal
+        }
+
+        .tip {
+            background: var(--code);
+            border-left: 4px solid var(--ac);
+            border-radius: 6px;
+            padding: 10px 16px;
+            margin: 14px 0;
+            font-size: 16px
+        }
+
+        .tip b:first-child {
+            display: block;
+            font: 700 12px system-ui;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--ac);
+            margin-bottom: 2px
+        }
+
+        .exq {
+            background: var(--card);
+            border: 1px solid var(--bd);
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin: 14px 0
+        }
+
+        .exq textarea {
+            width: 100%;
+            box-sizing: border-box;
+            min-height: 90px;
+            background: var(--code);
+            color: var(--fg);
+            border: 1px solid var(--bd);
+            border-radius: 8px;
+            padding: 8px;
+            font: 14px/1.5 ui-monospace, Menlo, monospace;
+            margin: 4px 0 10px
+        }
+
+        .btn {
+            font: 14px system-ui;
+            background: var(--ac);
+            color: var(--bg);
+            border: 0;
+            border-radius: 16px;
+            padding: 6px 16px;
+            cursor: pointer
+        }
+
+        .btn:disabled {
+            opacity: .5;
+            cursor: default
+        }
+
+        .msg {
+            font: 14px system-ui;
+            color: var(--mu);
+            margin-left: 8px
+        }
+
+        .sol {
+            margin-top: 12px;
+            border-top: 1px dashed var(--bd);
+            padding-top: 8px
+        }
+
+        .lab {
+            font: 600 13px system-ui;
+            color: var(--mu)
+        }
+
+        nav b {
+            display: none
+        }
+
+        .lab {
+            font: 600 13px system-ui;
+            color: var(--mu);
+            margin: 10px 0 2px
+        }
+
+        .tag {
+            font: 600 12px system-ui;
+            background: var(--code);
+            color: var(--ac);
+            border-radius: 10px;
+            padding: 2px 10px;
+            margin-left: 6px;
+            vertical-align: middle
+        }
+
+        .easy {
+            color: #2e9b57
+        }
+
+        .medium {
+            color: #c98a00
+        }
+
+        .ex {
+            background: var(--card);
+            border: 1px solid var(--bd);
+            border-radius: 10px;
+            padding: 12px 18px;
+            margin: 14px 0
+        }
+
+        .ex h3 {
+            margin-top: 0
+        }
+
+        .rem {
+            color: var(--mu);
+            font-size: 16px
+        }
+
+        @media(min-width:900px) {
+            body {
+                padding-left: 250px
+            }
+
+            nav {
+                position: fixed;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                width: 250px;
+                box-sizing: border-box;
+                flex-direction: column;
+                justify-content: flex-start;
+                gap: 2px;
+                padding: calc(24px + env(safe-area-inset-top, 0px)) 14px 24px;
+                border-bottom: 0;
+                border-right: 1px solid var(--bd);
+                overflow-y: auto;
+                white-space: normal;
+                font-size: 15px
+            }
+
+            nav b {
+                display: block;
+                font: 700 12px system-ui;
+                letter-spacing: .08em;
+                text-transform: uppercase;
+                color: var(--ac);
+                padding: 0 10px 10px
+            }
+
+            nav a {
+                border-radius: 8px;
+                padding: 7px 10px
+            }
+
+            h2 {
+                scroll-margin-top: 20px
+            }
+        }
+
+        .hard {
+            color: #c0392b
+        }
+
+        nav b {
+            display: none
+        }
+
+        .lab {
+            font: 600 13px system-ui;
+            color: var(--mu);
+            margin: 10px 0 2px
+        }
+
+        .tag {
+            font: 600 12px system-ui;
+            background: var(--code);
+            color: var(--ac);
+            border-radius: 10px;
+            padding: 2px 10px;
+            margin-left: 6px;
+            vertical-align: middle
+        }
+
+        .easy {
+            color: #2e9b57
+        }
+
+        .medium {
+            color: #c98a00
+        }
+
+        .hard {
+            color: #c0392b
+        }
+
+        .ex {
+            background: var(--card);
+            border: 1px solid var(--bd);
+            border-radius: 10px;
+            padding: 12px 18px;
+            margin: 14px 0
+        }
+
+        .ex h3 {
+            margin-top: 0
+        }
+
+        .rem {
+            color: var(--mu)
+        }
+
+        @media(min-width:900px) {
+            body {
+                padding-left: 250px
+            }
+
+            nav {
+                position: fixed;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                width: 250px;
+                box-sizing: border-box;
+                flex-direction: column;
+                justify-content: flex-start;
+                gap: 2px;
+                padding: calc(24px + env(safe-area-inset-top, 0px)) 14px 24px;
+                border-bottom: 0;
+                border-right: 1px solid var(--bd);
+                overflow-y: auto;
+                white-space: normal;
+                font-size: 15px
+            }
+
+            nav b {
+                display: block;
+                font: 700 12px system-ui;
+                letter-spacing: .08em;
+                text-transform: uppercase;
+                color: var(--ac);
+                padding: 0 10px 10px
+            }
+
+            nav a {
+                border-radius: 8px;
+                padding: 7px 10px
+            }
+
+            h2 {
+                scroll-margin-top: 20px
+            }
+        }
+    
+.ex h3 .tag{white-space:nowrap}.sn{margin:0 0 6px}.sn pre{margin:2px 0 8px}.ok{border-left:4px solid #2e9b57}.ex p code,.ex li code{overflow-wrap:anywhere}
+.types{display:flex;flex-wrap:wrap;gap:8px;font:14px system-ui;color:var(--mu);margin:0 0 4px}
+@media(max-width:899px){nav{justify-content:flex-start}h2{scroll-margin-top:60px}}
+@media print{nav{display:none}body{padding:0!important}}
+</style>
+</head>
+<body>
+<nav><b>Chapter 4 Worksheet solutions</b><a href="#A">Part A: One-Dimensional Arrays</a><a href="#B">Part B: Two- and Three-Dimensional Arrays</a><a href="#C">Part C: C-Strings</a><a href="#D">Part D: The C++ String Type</a></nav>
+<main>
+<h1 style="font-size:xx-large;margin-bottom:.6em">Fundamentals of Programming I</h1>
+<h2 style="text-align:center;margin:0 0 .8em">Chapter 4 - Arrays and Strings<br>Worksheet-Based Practice Exercises: Solutions</h2>
+<div class="tip"><b>About these solutions</b>Try every exercise yourself first. Your program may look different and still be correct: compare the results on the test data.</div>
+<h2 id="A">Part A: One-Dimensional Arrays</h2><p class="rem">Section 4.4.1: declaring, initializing, reading, changing, copying and comparing lists of values.</p><div class="ex write" id="q1"><h3>Q#1. Declare, initialize and measure<span class="tag easy">Easy</span></h3><div class="pr"><div><div class="lab">Program</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    double voltage[100];
+    int years[] = {2019, 2021, 2022, 2026};
+    char codes[15] = {'f', 'j', 'm'};
+
+    int yearsLength = sizeof(years) / sizeof(years[0]);
+    cout &lt;&lt; "voltage: " &lt;&lt; sizeof(voltage) / sizeof(voltage[0])
+         &lt;&lt; " elements, " &lt;&lt; sizeof(voltage) &lt;&lt; " bytes" &lt;&lt; endl;
+    cout &lt;&lt; "years: " &lt;&lt; yearsLength
+         &lt;&lt; " elements, " &lt;&lt; sizeof(years) &lt;&lt; " bytes" &lt;&lt; endl;
+    cout &lt;&lt; "codes: " &lt;&lt; sizeof(codes) / sizeof(codes[0])
+         &lt;&lt; " elements, " &lt;&lt; sizeof(codes) &lt;&lt; " bytes" &lt;&lt; endl;
+    cout &lt;&lt; "Last year: " &lt;&lt; years[yearsLength - 1] &lt;&lt; endl;
+    return 0;
+}</pre></div><div><div class="lab">Sample run</div><pre>voltage: 100 elements, 800 bytes
+years: 4 elements, 16 bytes
+codes: 15 elements, 15 bytes
+Last year: 2026</pre></div></div></div><div class="ex predict" id="q2"><h3>Q#2. Predict the output: A partly filled array<span class="tag easy">Easy</span></h3><pre>int a[5] = {2, 4, 6};
+a[3] = a[0] + a[2];
+a[1]++;
+int sum = 0;
+for (int i = 0; i &lt; 5; i++)
+    sum += a[i];
+cout &lt;&lt; a[1] &lt;&lt; " " &lt;&lt; a[3] &lt;&lt; " " &lt;&lt; a[4] &lt;&lt; " " &lt;&lt; sum &lt;&lt; endl;</pre><div class="lab">Answer</div><pre class="ok">5 8 0 21</pre><p>The elements without a value start at 0. <code>a[3]</code> becomes 2 + 6 = 8 and <code>a[1]</code> becomes 5. The sum is 2 + 5 + 6 + 8 + 0 = 21.</p></div><div class="ex debug" id="q3"><h3>Q#3. Find and fix the bugs: Declaring and initializing arrays<span class="tag easy">Easy</span></h3><div class="sns two"><div><p><b>(a)</b> There are more values than elements.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">int marks[4] = {47, 89, 63, 78};</pre></div></div><div><p><b>(b)</b> The length is missing. It can be left empty only when values are given.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">int marks[5];</pre></div></div><div><p><b>(c)</b> A list in braces fills an array only in its declaration.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">int marks[3] = {52, 63, 78};</pre></div></div><div><p><b>(d)</b> The length must be a constant. Some compilers accept this code, but it is not standard C++.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">const int MAX = 50;
+int n;
+cin &gt;&gt; n;       // use only n elements
+int marks[MAX];</pre></div></div><div><p><b>(e)</b> The values need braces, not parentheses.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">double price[3] = {2.5, 4.0, 7.5};</pre></div></div></div></div><div class="ex write" id="q4"><h3>Q#4. Average and above average<span class="tag medium">Medium</span></h3><div class="pr"><div><div class="lab">Program</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    const int MAX = 10;
+    double salary[MAX], total = 0;
+    int n, above = 0;
+    cout &lt;&lt; "How many employees? ";
+    cin &gt;&gt; n;
+
+    if (n &lt; 1 || n &gt; MAX)
+        cout &lt;&lt; "Invalid count" &lt;&lt; endl;
+    else {
+        cout &lt;&lt; "Enter " &lt;&lt; n &lt;&lt; " salaries: ";
+        for (int i = 0; i &lt; n; i++) {
+            cin &gt;&gt; salary[i];
+            total += salary[i];
+        }
+        double average = total / n;
+        for (int i = 0; i &lt; n; i++)
+            if (salary[i] &gt; average)
+                above++;
+
+        cout &lt;&lt; "Total: " &lt;&lt; total &lt;&lt; endl;
+        cout &lt;&lt; "Average: " &lt;&lt; average &lt;&lt; endl;
+        cout &lt;&lt; "Above average: " &lt;&lt; above &lt;&lt; endl;
+    }
+    return 0;
+}</pre></div><div><div class="lab">Sample run</div><pre>How many employees? 5
+Enter 5 salaries: 4500 6200 3800 7100 5200
+Total: 26800
+Average: 5360
+Above average: 2</pre></div></div></div><div class="ex write" id="q5"><h3>Q#5. Highest and lowest with their positions<span class="tag medium">Medium</span></h3><div class="pr"><div><div class="lab">Program</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    const int LENGTH = 6;
+    int t[LENGTH];
+    cout &lt;&lt; "Enter " &lt;&lt; LENGTH &lt;&lt; " temperatures: ";
+    for (int i = 0; i &lt; LENGTH; i++)
+        cin &gt;&gt; t[i];
+
+    int high = 0, low = 0;          // indexes, not values
+    for (int i = 1; i &lt; LENGTH; i++) {
+        if (t[i] &gt; t[high])
+            high = i;
+        if (t[i] &lt; t[low])
+            low = i;
+    }
+
+    cout &lt;&lt; "Highest: " &lt;&lt; t[high]
+         &lt;&lt; " at index " &lt;&lt; high &lt;&lt; endl;
+    cout &lt;&lt; "Lowest: " &lt;&lt; t[low]
+         &lt;&lt; " at index " &lt;&lt; low &lt;&lt; endl;
+    return 0;
+}</pre></div><div><div class="lab">Sample run</div><pre>Enter 6 temperatures: 12 8 30 4 19 9
+Highest: 30 at index 2
+Lowest: 4 at index 3</pre></div></div></div><div class="ex predict" id="q6"><h3>Q#6. Predict the output: Changing an array inside a loop<span class="tag medium">Medium</span></h3><pre>int v[5] = {1, 2, 3, 4, 5};
+for (int i = 1; i &lt; 5; i++)
+    v[i] = v[i] + v[i - 1];
+for (int i = 4; i &gt;= 0; i -= 2)
+    cout &lt;&lt; v[i] &lt;&lt; " ";
+cout &lt;&lt; endl;</pre><div class="lab">Answer</div><pre class="ok">15 6 1</pre><p>Each element is added to the <b>new</b> value before it, so the array becomes 1 3 6 10 15. The second loop prints the indexes 4, 2 and 0.</p></div><div class="ex write" id="q7"><h3>Q#7. Find the price of an item<span class="tag medium">Medium</span></h3><div class="pr"><div><div class="lab">Program</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    const int LENGTH = 5;
+    int code[LENGTH] = {101, 205, 150, 300, 410};
+    double price[LENGTH] = {45, 120, 18, 75, 60};
+    int wanted, position = -1;
+    cout &lt;&lt; "Item code: ";
+    cin &gt;&gt; wanted;
+
+    for (int i = 0; i &lt; LENGTH; i++)
+        if (code[i] == wanted) {
+            position = i;
+            break;
+        }
+
+    if (position == -1)
+        cout &lt;&lt; "Not found" &lt;&lt; endl;
+    else
+        cout &lt;&lt; "Price: " &lt;&lt; price[position] &lt;&lt; endl;
+    return 0;
+}</pre></div><div><div class="lab">Sample run</div><pre>Item code: 150
+Price: 18</pre></div></div></div><div class="ex debug" id="q8"><h3>Q#8. Find and fix the bugs: Loops, copying and comparing<span class="tag medium">Medium</span></h3><div class="sns two"><div><p><b>(a)</b> <code>a[5]</code> does not exist: the last index is 4. The program prints a meaningless value or crashes.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">for (int i = 0; i &lt; 5; i++)
+    cout &lt;&lt; a[i] &lt;&lt; " ";</pre></div></div><div><p><b>(b)</b> <code>total</code> has no starting value, so the result is garbage.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">int total = 0;
+for (int i = 0; i &lt; 5; i++)
+    total += a[i];</pre></div></div><div><p><b>(c)</b> No element is smaller than 0, so the answer is 0. Start with the first element.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">int lowest = a[0];
+for (int i = 1; i &lt; 5; i++)
+    if (a[i] &lt; lowest)
+        lowest = a[i];</pre></div></div><div><p><b>(d)</b> An array cannot be copied with <code>=</code>. Copy each element.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">for (int i = 0; i &lt; 5; i++)
+    b[i] = a[i];</pre></div></div><div><p><b>(e)</b> This compares the addresses of the arrays, not the elements. Nothing is printed.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">bool same = true;
+for (int i = 0; i &lt; 5; i++)
+    if (a[i] != b[i])
+        same = false;
+if (same)
+    cout &lt;&lt; "Same";</pre></div></div></div></div><div class="ex write" id="q9"><h3>Q#9. Reversed copy<span class="tag easy">Easy</span></h3><div class="pr"><div><div class="lab">Program</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    const int LENGTH = 5;
+    int a[LENGTH], reversed[LENGTH];
+    cout &lt;&lt; "Enter " &lt;&lt; LENGTH &lt;&lt; " integers: ";
+    for (int i = 0; i &lt; LENGTH; i++)
+        cin &gt;&gt; a[i];
+
+    for (int i = 0; i &lt; LENGTH; i++)
+        reversed[LENGTH - 1 - i] = a[i];
+    for (int i = 0; i &lt; LENGTH; i++)
+        cout &lt;&lt; reversed[i] &lt;&lt; " ";
+    cout &lt;&lt; endl;
+
+    bool same = true;
+    for (int i = 0; i &lt; LENGTH; i++)
+        if (a[i] != reversed[i])
+            same = false;
+
+    if (same)
+        cout &lt;&lt; "Same" &lt;&lt; endl;
+    else
+        cout &lt;&lt; "Different" &lt;&lt; endl;
+    return 0;
+}</pre></div><div><div class="lab">Sample run</div><pre>Enter 5 integers: 40 25 60 12 80
+80 12 60 25 40 
+Different</pre></div></div></div><div class="ex write" id="q10"><h3>Q#10. Shift and rotate<span class="tag medium">Medium</span></h3><div class="pr"><div><div class="lab">Program</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    const int LENGTH = 7;
+    int a[LENGTH], shifted[LENGTH] = {0}, rotated[LENGTH], k;
+    cout &lt;&lt; "Enter " &lt;&lt; LENGTH &lt;&lt; " integers: ";
+    for (int i = 0; i &lt; LENGTH; i++)
+        cin &gt;&gt; a[i];
+    cout &lt;&lt; "Places: ";
+    cin &gt;&gt; k;
+
+    for (int i = 0; i + k &lt; LENGTH; i++)
+        shifted[i] = a[i + k];
+    for (int i = 0; i &lt; LENGTH; i++)
+        rotated[i] = a[(i + k) % LENGTH];
+
+    cout &lt;&lt; "Shifted: ";
+    for (int i = 0; i &lt; LENGTH; i++)
+        cout &lt;&lt; shifted[i] &lt;&lt; " ";
+    cout &lt;&lt; endl &lt;&lt; "Rotated: ";
+    for (int i = 0; i &lt; LENGTH; i++)
+        cout &lt;&lt; rotated[i] &lt;&lt; " ";
+    cout &lt;&lt; endl;
+    return 0;
+}</pre></div><div><div class="lab">Sample run</div><pre>Enter 7 integers: 1 2 3 4 5 6 7
+Places: 3
+Shifted: 4 5 6 7 0 0 0 
+Rotated: 4 5 6 7 1 2 3</pre></div></div></div><div class="ex write" id="q11"><h3>Q#11. Visitors at a school event<span class="tag medium">Medium</span></h3><div class="pr"><div><div class="lab">Program</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    const int MAX = 50;
+    int types[MAX], count[4] = {0}, n = 0, type;
+    cout &lt;&lt; "Enter the types (negative to stop): ";
+    while (n &lt; MAX) {
+        cin &gt;&gt; type;
+        if (type &lt; 0)
+            break;
+        if (type &gt;= 1 &amp;&amp; type &lt;= 4) {
+            types[n] = type;
+            n++;
+        }
+        else
+            cout &lt;&lt; "Not valid" &lt;&lt; endl;
+    }
+
+    for (int i = 0; i &lt; n; i++)
+        count[types[i] - 1]++;
+
+    cout &lt;&lt; "Infants: " &lt;&lt; count[0] &lt;&lt; endl;
+    cout &lt;&lt; "Children: " &lt;&lt; count[1] &lt;&lt; endl;
+    cout &lt;&lt; "Teenagers: " &lt;&lt; count[2] &lt;&lt; endl;
+    cout &lt;&lt; "Adults: " &lt;&lt; count[3] &lt;&lt; endl;
+    return 0;
+}</pre></div><div><div class="lab">Sample run</div><pre>Enter the types (negative to stop): 1 4 2 7 4 4 3 -1
+Not valid
+Infants: 1
+Children: 1
+Teenagers: 1
+Adults: 3</pre></div></div></div><div class="ex write" id="q12"><h3>Q#12. Deviation, variance and standard deviation<span class="tag hard">Hard</span></h3><div class="pr"><div><div class="lab">Program</div><pre>#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+using namespace std;
+
+int main() {
+    const int MAX = 50;
+    double mark[MAX], deviation[MAX], total = 0, squares = 0;
+    int n, within = 0;
+    cout &lt;&lt; "How many marks? ";
+    cin &gt;&gt; n;
+
+    if (n &lt; 1 || n &gt; MAX)
+        cout &lt;&lt; "Invalid count" &lt;&lt; endl;
+    else {
+        cout &lt;&lt; "Enter " &lt;&lt; n &lt;&lt; " marks: ";
+        for (int i = 0; i &lt; n; i++) {
+            cin &gt;&gt; mark[i];
+            total += mark[i];
+        }
+        double mean = total / n;
+
+        for (int i = 0; i &lt; n; i++) {
+            deviation[i] = mark[i] - mean;
+            squares += deviation[i] * deviation[i];
+            cout &lt;&lt; mark[i] &lt;&lt; ": " &lt;&lt; deviation[i] &lt;&lt; endl;
+        }
+        double variance = squares / n;
+        double sd = sqrt(variance);
+
+        for (int i = 0; i &lt; n; i++)
+            if (deviation[i] &gt;= -sd &amp;&amp; deviation[i] &lt;= sd)
+                within++;
+
+        cout &lt;&lt; "Mean: " &lt;&lt; mean &lt;&lt; endl;
+        cout &lt;&lt; "Variance: " &lt;&lt; variance &lt;&lt; endl;
+        cout &lt;&lt; "Standard deviation: " &lt;&lt; sd &lt;&lt; endl;
+        cout &lt;&lt; "Within one standard deviation: "
+             &lt;&lt; within &lt;&lt; endl;
+    }
+    return 0;
+}</pre></div><div><div class="lab">Sample run</div><pre>How many marks? 5
+Enter 5 marks: 55 65 70 75 85
+55: -15
+65: -5
+70: 0
+75: 5
+85: 15
+Mean: 70
+Variance: 100
+Standard deviation: 10
+Within one standard deviation: 3</pre></div></div></div><h2 id="B">Part B: Two- and Three-Dimensional Arrays</h2><p class="rem">Sections 4.4.2 and 4.4.3: tables with rows and columns, nested loops, and groups of tables.</p><div class="ex write" id="q13"><h3>Q#13. Totals of a sales table<span class="tag easy">Easy</span></h3><div class="pr"><div><div class="lab">Program</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    const int ROWS = 3, COLUMNS = 4;
+    int sales[ROWS][COLUMNS] = {{120, 90, 100, 110},
+                                {80, 70, 95, 85},
+                                {150, 140, 160, 155}};
+
+    for (int i = 0; i &lt; ROWS; i++) {
+        for (int j = 0; j &lt; COLUMNS; j++)
+            cout &lt;&lt; sales[i][j] &lt;&lt; "\t";
+        cout &lt;&lt; endl;
+    }
+
+    for (int i = 0; i &lt; ROWS; i++) {
+        int total = 0;
+        for (int j = 0; j &lt; COLUMNS; j++)
+            total += sales[i][j];
+        cout &lt;&lt; "Product " &lt;&lt; i + 1 &lt;&lt; ": " &lt;&lt; total &lt;&lt; endl;
+    }
+    for (int j = 0; j &lt; COLUMNS; j++) {
+        int total = 0;
+        for (int i = 0; i &lt; ROWS; i++)
+            total += sales[i][j];
+        cout &lt;&lt; "Week " &lt;&lt; j + 1 &lt;&lt; ": " &lt;&lt; total &lt;&lt; endl;
+    }
+    return 0;
+}</pre></div><div><div class="lab">Sample run</div><pre>120	90	100	110	
+80	70	95	85	
+150	140	160	155	
+Product 1: 420
+Product 2: 330
+Product 3: 605
+Week 1: 350
+Week 2: 300
+Week 3: 355
+Week 4: 350</pre></div></div></div><div class="ex predict" id="q14"><h3>Q#14. Predict the output: Rows and columns<span class="tag medium">Medium</span></h3><pre>int t[2][3] = {{1, 2}, {4, 5, 6}};
+t[0][2] = t[1][0] + t[0][1];
+for (int j = 0; j &lt; 3; j++) {
+    for (int i = 0; i &lt; 2; i++)
+        cout &lt;&lt; t[i][j] &lt;&lt; " ";
+    cout &lt;&lt; endl;
+}</pre><div class="lab">Answer</div><pre class="ok">1 4
+2 5
+6 6</pre><p><code>t[0][2]</code> starts at 0 and becomes 4 + 2 = 6. The outer loop is the column, so each printed line is one column of the table.</p></div><div class="ex write" id="q15"><h3>Q#15. Largest value in a table<span class="tag medium">Medium</span></h3><div class="pr"><div><div class="lab">Program</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    const int ROWS = 3, COLUMNS = 4;
+    int t[ROWS][COLUMNS];
+    cout &lt;&lt; "Enter " &lt;&lt; ROWS * COLUMNS &lt;&lt; " integers: ";
+    for (int i = 0; i &lt; ROWS; i++)
+        for (int j = 0; j &lt; COLUMNS; j++)
+            cin &gt;&gt; t[i][j];
+
+    int row = 0, column = 0;
+    for (int i = 0; i &lt; ROWS; i++)
+        for (int j = 0; j &lt; COLUMNS; j++)
+            if (t[i][j] &gt; t[row][column]) {
+                row = i;
+                column = j;
+            }
+
+    cout &lt;&lt; "Largest: " &lt;&lt; t[row][column] &lt;&lt; " at row " &lt;&lt; row
+         &lt;&lt; ", column " &lt;&lt; column &lt;&lt; endl;
+    return 0;
+}</pre></div><div><div class="lab">Sample run</div><pre>Enter 12 integers: 16 22 99 4
+18 -258 4 101
+5 98 105 6
+Largest: 105 at row 2, column 2</pre></div></div></div><div class="ex debug" id="q16"><h3>Q#16. Find and fix the bugs: Working with tables<span class="tag medium">Medium</span></h3><div class="sns two"><div><p><b>(a)</b> Only the first length may be left empty. The number of columns is needed.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">int u[][2] = {{1, 2}, {3, 4}};</pre></div></div><div><p><b>(b)</b> Each index needs its own brackets. This code compiles but does not print an element.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">cout &lt;&lt; t[1][2];</pre></div></div><div><p><b>(c)</b> The limits are exchanged: there are 2 rows and 3 columns. <code>t[2][0]</code> is outside the array.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">for (int i = 0; i &lt; 2; i++)
+    for (int j = 0; j &lt; 3; j++)
+        cout &lt;&lt; t[i][j] &lt;&lt; " ";</pre></div></div><div><p><b>(d)</b> <code>total</code> is not set back to 0, so row 2 also includes row 1: 6 and 21, not 6 and 15.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">for (int i = 0; i &lt; 2; i++) {
+    int total = 0;
+    for (int j = 0; j &lt; 3; j++)
+        total += t[i][j];
+    cout &lt;&lt; "Row total: " &lt;&lt; total;
+}</pre></div></div><div><p><b>(e)</b> A table cannot be copied with <code>=</code>. Copy each element with two loops.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">int u[2][3];
+for (int i = 0; i &lt; 2; i++)
+    for (int j = 0; j &lt; 3; j++)
+        u[i][j] = t[i][j];</pre></div></div></div></div><div class="ex write" id="q17"><h3>Q#17. Diagonals and the upper half<span class="tag medium">Medium</span></h3><div class="pr"><div><div class="lab">Program</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    const int N = 4;
+    int t[N][N], left = 0, right = 0;
+    cout &lt;&lt; "Enter " &lt;&lt; N * N &lt;&lt; " integers: ";
+    for (int i = 0; i &lt; N; i++)
+        for (int j = 0; j &lt; N; j++)
+            cin &gt;&gt; t[i][j];
+
+    for (int i = 0; i &lt; N; i++) {
+        left += t[i][i];
+        right += t[i][N - 1 - i];
+    }
+    cout &lt;&lt; "Left diagonal: " &lt;&lt; left &lt;&lt; endl;
+    cout &lt;&lt; "Right diagonal: " &lt;&lt; right &lt;&lt; endl;
+
+    for (int i = 0; i &lt; N; i++) {
+        for (int j = 0; j &lt; i; j++)
+            cout &lt;&lt; "  ";               // empty places
+        for (int j = i; j &lt; N; j++)
+            cout &lt;&lt; t[i][j] &lt;&lt; " ";
+        cout &lt;&lt; endl;
+    }
+    return 0;
+}</pre></div><div><div class="lab">Sample run</div><pre>Enter 16 integers: 2 3 1 5
+7 1 5 3
+2 5 7 8
+0 1 5 6
+Left diagonal: 16
+Right diagonal: 15
+2 3 1 5 
+  1 5 3 
+    7 8 
+      6</pre></div></div></div><div class="ex write" id="q18"><h3>Q#18. Sum and transpose of matrices<span class="tag medium">Medium</span></h3><div class="pr"><div><div class="lab">Program</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    const int ROWS = 2, COLUMNS = 3;
+    int a[ROWS][COLUMNS], b[ROWS][COLUMNS];
+    int sum[ROWS][COLUMNS], transpose[COLUMNS][ROWS];
+
+    cout &lt;&lt; "Enter matrix A: ";
+    for (int i = 0; i &lt; ROWS; i++)
+        for (int j = 0; j &lt; COLUMNS; j++)
+            cin &gt;&gt; a[i][j];
+    cout &lt;&lt; "Enter matrix B: ";
+    for (int i = 0; i &lt; ROWS; i++)
+        for (int j = 0; j &lt; COLUMNS; j++)
+            cin &gt;&gt; b[i][j];
+
+    for (int i = 0; i &lt; ROWS; i++)
+        for (int j = 0; j &lt; COLUMNS; j++) {
+            sum[i][j] = a[i][j] + b[i][j];
+            transpose[j][i] = a[i][j];
+        }
+
+    cout &lt;&lt; "Sum:" &lt;&lt; endl;
+    for (int i = 0; i &lt; ROWS; i++) {
+        for (int j = 0; j &lt; COLUMNS; j++)
+            cout &lt;&lt; sum[i][j] &lt;&lt; " ";
+        cout &lt;&lt; endl;
+    }
+    cout &lt;&lt; "Transpose of A:" &lt;&lt; endl;
+    for (int i = 0; i &lt; COLUMNS; i++) {
+        for (int j = 0; j &lt; ROWS; j++)
+            cout &lt;&lt; transpose[i][j] &lt;&lt; " ";
+        cout &lt;&lt; endl;
+    }
+    return 0;
+}</pre></div><div><div class="lab">Sample run</div><pre>Enter matrix A: 1 2 3 4 5 6
+Enter matrix B: 10 20 30 40 50 60
+Sum:
+11 22 33 
+44 55 66 
+Transpose of A:
+1 4 
+2 5 
+3 6</pre></div></div></div><div class="ex write" id="q19"><h3>Q#19. Matrix multiplication<span class="tag hard">Hard</span></h3><div class="pr"><div><div class="lab">Program</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    const int N = 3;
+    int a[N][N], b[N][N], product[N][N];
+    cout &lt;&lt; "Enter matrix A: ";
+    for (int i = 0; i &lt; N; i++)
+        for (int j = 0; j &lt; N; j++)
+            cin &gt;&gt; a[i][j];
+    cout &lt;&lt; "Enter matrix B: ";
+    for (int i = 0; i &lt; N; i++)
+        for (int j = 0; j &lt; N; j++)
+            cin &gt;&gt; b[i][j];
+
+    for (int i = 0; i &lt; N; i++)
+        for (int j = 0; j &lt; N; j++) {
+            product[i][j] = 0;
+            for (int k = 0; k &lt; N; k++)
+                product[i][j] += a[i][k] * b[k][j];
+        }
+
+    for (int i = 0; i &lt; N; i++) {
+        for (int j = 0; j &lt; N; j++)
+            cout &lt;&lt; product[i][j] &lt;&lt; " ";
+        cout &lt;&lt; endl;
+    }
+    return 0;
+}</pre></div><div><div class="lab">Sample run</div><pre>Enter matrix A: 1 2 3 -1 0 3 7 4 1
+Enter matrix B: 3 1 3 -1 0 -2 0 4 1
+1 13 2 
+-3 11 0 
+17 11 14</pre></div></div></div><div class="ex write" id="q20"><h3>Q#20. Sales of two shops<span class="tag medium">Medium</span></h3><div class="pr"><div><div class="lab">Program</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    const int SHOPS = 2, PRODUCTS = 2, DAYS = 3;
+    int sales[SHOPS][PRODUCTS][DAYS], firstDay = 0;
+    cout &lt;&lt; "Enter 12 numbers: ";
+    for (int s = 0; s &lt; SHOPS; s++)
+        for (int p = 0; p &lt; PRODUCTS; p++)
+            for (int d = 0; d &lt; DAYS; d++)
+                cin &gt;&gt; sales[s][p][d];
+
+    for (int s = 0; s &lt; SHOPS; s++) {
+        int total = 0;
+        for (int p = 0; p &lt; PRODUCTS; p++) {
+            for (int d = 0; d &lt; DAYS; d++)
+                total += sales[s][p][d];
+            firstDay += sales[s][p][0];
+        }
+        cout &lt;&lt; "Shop " &lt;&lt; s + 1 &lt;&lt; ": " &lt;&lt; total &lt;&lt; endl;
+    }
+    cout &lt;&lt; "Day 1: " &lt;&lt; firstDay &lt;&lt; endl;
+    return 0;
+}</pre></div><div><div class="lab">Sample run</div><pre>Enter 12 numbers: 5 6 7 1 2 3
+4 4 4 10 0 5
+Shop 1: 24
+Shop 2: 27
+Day 1: 20</pre></div></div></div><h2 id="C">Part C: C-Strings</h2><p class="rem">Sections 4.5.3 to 4.5.5: the null character, reading a line, arrays of C-strings, and the library functions.</p><div class="ex write" id="q21"><h3>Q#21. Walk along a text<span class="tag easy">Easy</span></h3><div class="pr"><div><div class="lab">Program</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    char item[20] = "Cooking oil";
+    int length = 0, letters = 0;
+    while (item[length] != '\0') {
+        if (item[length] == 'o')
+            letters++;
+        length++;
+    }
+
+    cout &lt;&lt; "Length: " &lt;&lt; length &lt;&lt; endl;
+    cout &lt;&lt; "Letter o: " &lt;&lt; letters &lt;&lt; endl;
+    cout &lt;&lt; "First: " &lt;&lt; item[0] &lt;&lt; endl;
+    cout &lt;&lt; "Last: " &lt;&lt; item[length - 1] &lt;&lt; endl;
+    return 0;
+}</pre></div><div><div class="lab">Sample run</div><pre>Length: 11
+Letter o: 3
+First: C
+Last: l</pre></div></div></div><div class="ex predict" id="q22"><h3>Q#22. Predict the output: Size, length and the null character<span class="tag easy">Easy</span></h3><pre>char title[] = "Titanic";
+title[3] = title[1];
+cout &lt;&lt; title &lt;&lt; " " &lt;&lt; sizeof(title) &lt;&lt; " " &lt;&lt; strlen(title) &lt;&lt; endl;
+title[3] = '\0';
+cout &lt;&lt; title &lt;&lt; " " &lt;&lt; sizeof(title) &lt;&lt; " " &lt;&lt; strlen(title) &lt;&lt; endl;</pre><div class="lab">Answer</div><pre class="ok">Titinic 8 7
+Tit 8 3</pre><p>The array has 7 letters and the null character: 8 bytes. After <code>title[3]</code> becomes the null character, the text ends there, but the array still has 8 bytes.</p></div><div class="ex debug" id="q23"><h3>Q#23. Find and fix the bugs: Declaring and initializing C-strings<span class="tag easy">Easy</span></h3><div class="sns two"><div><p><b>(a)</b> A <code>char</code> holds one character. A text needs an array.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">char city[] = "Adama";</pre></div></div><div><p><b>(b)</b> There is no room for the null character: 5 letters need at least 6 elements.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">char city[6] = "Adama";</pre></div></div><div><p><b>(c)</b> A C-string cannot be assigned with <code>=</code>. Use <code>strcpy</code>.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">char city[20];
+strcpy(city, "Adama");</pre></div></div><div><p><b>(d)</b> The null character is missing, so <code>cout</code> does not know where to stop.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">char word[] = {'H', 'i', '\0'};
+cout &lt;&lt; word;</pre></div></div><div><p><b>(e)</b> <code>"H"</code> is a string. Single characters need single quotes.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">char word[5] = {'H', 'i', '!'};</pre></div></div></div></div><div class="ex write" id="q24"><h3>Q#24. A number, then a line of text<span class="tag medium">Medium</span></h3><div class="pr"><div><div class="lab">Program</div><pre>#include &lt;iostream&gt;
+#include &lt;cstring&gt;
+using namespace std;
+
+int main() {
+    int quantity;
+    char item[30], pack[10], label[50];
+    cout &lt;&lt; "Quantity: ";
+    cin &gt;&gt; quantity;
+    cin.ignore(100, '\n');              // remove the newline
+    cout &lt;&lt; "Item name: ";
+    cin.getline(item, 30);
+    cout &lt;&lt; "Pack size: ";
+    cin &gt;&gt; pack;
+
+    strcpy(label, item);
+    strcat(label, " - ");
+    strcat(label, pack);
+
+    cout &lt;&lt; "Label: " &lt;&lt; label &lt;&lt; endl;
+    cout &lt;&lt; "Length: " &lt;&lt; strlen(label) &lt;&lt; endl;
+    cout &lt;&lt; "Quantity: " &lt;&lt; quantity &lt;&lt; endl;
+    return 0;
+}</pre></div><div><div class="lab">Sample run</div><pre>Quantity: 12
+Item name: Cooking oil
+Pack size: 5L
+Label: Cooking oil - 5L
+Length: 16
+Quantity: 12</pre></div></div></div><div class="ex write" id="q25"><h3>Q#25. What is in the text?<span class="tag medium">Medium</span></h3><div class="pr"><div><div class="lab">Program</div><pre>#include &lt;iostream&gt;
+#include &lt;cctype&gt;
+using namespace std;
+
+int main() {
+    char text[100];
+    int vowels = 0, consonants = 0, digits = 0;
+    int spaces = 0, others = 0;
+    cout &lt;&lt; "Enter a text: ";
+    cin.getline(text, 100);
+
+    for (int i = 0; text[i] != '\0'; i++) {
+        char c = tolower(text[i]);
+        if (isalpha(c)) {
+            if (c == 'a' || c == 'e' || c == 'i' ||
+                c == 'o' || c == 'u')
+                vowels++;
+            else
+                consonants++;
+        }
+        else if (isdigit(c))
+            digits++;
+        else if (c == ' ')
+            spaces++;
+        else
+            others++;
+    }
+
+    cout &lt;&lt; "Vowels: " &lt;&lt; vowels &lt;&lt; endl;
+    cout &lt;&lt; "Consonants: " &lt;&lt; consonants &lt;&lt; endl;
+    cout &lt;&lt; "Digits: " &lt;&lt; digits &lt;&lt; endl;
+    cout &lt;&lt; "Spaces: " &lt;&lt; spaces &lt;&lt; endl;
+    cout &lt;&lt; "Others: " &lt;&lt; others &lt;&lt; endl;
+    return 0;
+}</pre></div><div><div class="lab">Sample run</div><pre>Enter a text: Room 12, Block B!
+Vowels: 3
+Consonants: 7
+Digits: 2
+Spaces: 3
+Others: 2</pre></div></div></div><div class="ex write" id="q26"><h3>Q#26. Reverse a word<span class="tag medium">Medium</span></h3><div class="pr"><div><div class="lab">Program</div><pre>#include &lt;iostream&gt;
+#include &lt;cstring&gt;
+using namespace std;
+
+int main() {
+    char word[30], reversed[30];
+    cout &lt;&lt; "Enter a word: ";
+    cin.getline(word, 30);
+
+    int length = strlen(word);
+    for (int i = 0; i &lt; length; i++)
+        reversed[i] = word[length - 1 - i];
+    reversed[length] = '\0';
+
+    cout &lt;&lt; "Reversed: " &lt;&lt; reversed &lt;&lt; endl;
+    if (strcmp(word, reversed) == 0)
+        cout &lt;&lt; "Palindrome" &lt;&lt; endl;
+    else
+        cout &lt;&lt; "Not a palindrome" &lt;&lt; endl;
+    return 0;
+}</pre></div><div><div class="lab">Sample run</div><pre>Enter a word: noon
+Reversed: noon
+Palindrome</pre></div></div></div><div class="ex predict" id="q27"><h3>Q#27. Predict the output: Copy, join and compare<span class="tag medium">Medium</span></h3><pre>char a[20] = "tea";
+char b[20];
+strcpy(b, a);
+strcat(b, "pot");
+cout &lt;&lt; b &lt;&lt; " " &lt;&lt; strlen(b) &lt;&lt; endl;
+if (strcmp(a, b) &lt; 0)
+    cout &lt;&lt; a &lt;&lt; " comes first" &lt;&lt; endl;
+char names[3][10] = {"Abebe", "Sara", "Hanna"};
+cout &lt;&lt; names[1] &lt;&lt; " " &lt;&lt; names[2][0] &lt;&lt; " " &lt;&lt; strlen(names[0]) &lt;&lt; endl;</pre><div class="lab">Answer</div><pre class="ok">teapot 6
+tea comes first
+Sara H 5</pre><p><code>strcmp</code> gives a negative number, because <code>tea</code> ends before <code>teapot</code>. In an array of C-strings, one index gives a whole name and two indexes give one character.</p></div><div class="ex debug" id="q28"><h3>Q#28. Find and fix the bugs: Reading, copying and comparing C-strings<span class="tag medium">Medium</span></h3><div class="sns two"><div><p><b>(a)</b> <code>cin &gt;&gt;</code> stops at the space, so only <code>Addis</code> is stored.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">char city[30];
+cin.getline(city, 30);</pre></div></div><div><p><b>(b)</b> <code>getline</code> reads the newline that is left after the number, so <code>name</code> is empty.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">int age;
+char name[30];
+cin &gt;&gt; age;
+cin.ignore(100, '\n');
+cin.getline(name, 30);</pre></div></div><div><p><b>(c)</b> This compares two addresses. Nothing is printed, although the texts are equal.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">if (strcmp(a, b) == 0)
+    cout &lt;&lt; "Same";</pre></div></div><div><p><b>(d)</b> <code>strcmp</code> gives 0 when the texts are equal, and 0 means false.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">if (strcmp(a, b) == 0)
+    cout &lt;&lt; "Same";</pre></div></div><div><p><b>(e)</b> <code>coffee</code> needs 7 elements. <code>strcpy</code> writes outside the array.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">char small[7];
+strcpy(small, "coffee");</pre></div></div></div></div><div class="ex write" id="q29"><h3>Q#29. Compare without upper and lower case<span class="tag medium">Medium</span></h3><div class="pr"><div><div class="lab">Program</div><pre>#include &lt;iostream&gt;
+#include &lt;cstring&gt;
+#include &lt;cctype&gt;
+using namespace std;
+
+int main() {
+    char first[30], second[30], upper1[30], upper2[30];
+    cout &lt;&lt; "Enter two words: ";
+    cin &gt;&gt; first &gt;&gt; second;
+
+    strcpy(upper1, first);
+    strcpy(upper2, second);
+    for (int i = 0; upper1[i] != '\0'; i++)
+        upper1[i] = toupper(upper1[i]);
+    for (int i = 0; upper2[i] != '\0'; i++)
+        upper2[i] = toupper(upper2[i]);
+
+    cout &lt;&lt; "Upper case: " &lt;&lt; upper1 &lt;&lt; endl;
+    int result = strcmp(upper1, upper2);
+    if (result == 0)
+        cout &lt;&lt; "Same" &lt;&lt; endl;
+    else if (result &lt; 0)
+        cout &lt;&lt; "First: " &lt;&lt; first &lt;&lt; endl;
+    else
+        cout &lt;&lt; "First: " &lt;&lt; second &lt;&lt; endl;
+    return 0;
+}</pre></div><div><div class="lab">Sample run</div><pre>Enter two words: Hawassa HAWASSA
+Upper case: HAWASSA
+Same</pre></div></div></div><div class="ex write" id="q30"><h3>Q#30. Three login attempts<span class="tag medium">Medium</span></h3><div class="pr"><div><div class="lab">Program</div><pre>#include &lt;iostream&gt;
+#include &lt;cstring&gt;
+using namespace std;
+
+int main() {
+    char user[20] = "abebe", password[20] = "Fop-2026";
+    char typedUser[20], typedPassword[20];
+    bool correct = false;
+
+    for (int i = 1; i &lt;= 3 &amp;&amp; !correct; i++) {
+        cout &lt;&lt; "User name and password: ";
+        cin &gt;&gt; typedUser &gt;&gt; typedPassword;
+        if (strcmp(typedUser, user) == 0 &amp;&amp;
+            strcmp(typedPassword, password) == 0)
+            correct = true;
+        else
+            cout &lt;&lt; "Wrong" &lt;&lt; endl;
+    }
+
+    if (correct)
+        cout &lt;&lt; "Welcome" &lt;&lt; endl;
+    else
+        cout &lt;&lt; "Account locked" &lt;&lt; endl;
+    return 0;
+}</pre></div><div><div class="lab">Sample run</div><pre>User name and password: abebe fop
+Wrong
+User name and password: abebe Fop-2026
+Welcome</pre></div></div></div><div class="ex write" id="q31"><h3>Q#31. Longest name and first name<span class="tag medium">Medium</span></h3><div class="pr"><div><div class="lab">Program</div><pre>#include &lt;iostream&gt;
+#include &lt;cstring&gt;
+using namespace std;
+
+int main() {
+    const int LENGTH = 4;
+    char names[LENGTH][40];
+    for (int i = 0; i &lt; LENGTH; i++) {
+        cout &lt;&lt; "Name " &lt;&lt; i + 1 &lt;&lt; ": ";
+        cin.getline(names[i], 40);
+    }
+
+    int longest = 0, first = 0;
+    for (int i = 1; i &lt; LENGTH; i++) {
+        if (strlen(names[i]) &gt; strlen(names[longest]))
+            longest = i;
+        if (strcmp(names[i], names[first]) &lt; 0)
+            first = i;
+    }
+
+    cout &lt;&lt; "Longest: " &lt;&lt; names[longest] &lt;&lt; endl;
+    cout &lt;&lt; "First: " &lt;&lt; names[first] &lt;&lt; endl;
+    return 0;
+}</pre></div><div><div class="lab">Sample run</div><pre>Name 1: Sara Ali
+Name 2: Bekele Tadesse
+Name 3: Hanna Girma
+Name 4: Abel Tesfaye
+Longest: Bekele Tadesse
+First: Abel Tesfaye</pre></div></div></div><div class="ex write" id="q32"><h3>Q#32. One word on each line<span class="tag hard">Hard</span></h3><div class="pr"><div><div class="lab">Program</div><pre>#include &lt;iostream&gt;
+#include &lt;cctype&gt;
+using namespace std;
+
+int main() {
+    char text[100];
+    int words = 0;
+    cout &lt;&lt; "Enter a text: ";
+    cin.getline(text, 100);
+
+    for (int i = 0; text[i] != '\0'; i++)
+        if (isalpha(text[i])) {
+            cout &lt;&lt; text[i];
+            if (!isalpha(text[i + 1])) {        // end of a word
+                cout &lt;&lt; endl;
+                words++;
+            }
+        }
+
+    cout &lt;&lt; "Words: " &lt;&lt; words &lt;&lt; endl;
+    return 0;
+}</pre></div><div><div class="lab">Sample run</div><pre>Enter a text: Hello, class! Ready for C-strings?
+Hello
+class
+Ready
+for
+C
+strings
+Words: 6</pre></div></div></div><h2 id="D">Part D: The C++ String Type</h2><p class="rem">Section 4.5.6: <code>string</code> variables, their operators and functions, and arrays of strings.</p><div class="ex write" id="q33"><h3>Q#33. Initials of a name<span class="tag easy">Easy</span></h3><div class="pr"><div><div class="lab">Program</div><pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string name;
+    cout &lt;&lt; "Full name: ";
+    getline(cin, name);
+
+    int space = name.find(' ');
+    cout &lt;&lt; "Length: " &lt;&lt; name.length() &lt;&lt; endl;
+    cout &lt;&lt; "Space: " &lt;&lt; space &lt;&lt; endl;
+    cout &lt;&lt; "Initials: " &lt;&lt; name[0] &lt;&lt; "."
+         &lt;&lt; name[space + 1] &lt;&lt; "." &lt;&lt; endl;
+    return 0;
+}</pre></div><div><div class="lab">Sample run</div><pre>Full name: Abebe Kebede
+Length: 12
+Space: 5
+Initials: A.K.</pre></div></div></div><div class="ex predict" id="q34"><h3>Q#34. Predict the output: String operators and functions<span class="tag medium">Medium</span></h3><pre>string s = "Abebe";
+string t = s;
+s += " Kebede";
+t[0] = 'a';
+cout &lt;&lt; s &lt;&lt; " " &lt;&lt; s.length() &lt;&lt; endl;
+cout &lt;&lt; s.substr(6, 3) &lt;&lt; " " &lt;&lt; s.find("be") &lt;&lt; endl;
+if (t == "Abebe")
+    cout &lt;&lt; "equal" &lt;&lt; endl;
+else
+    cout &lt;&lt; t &lt;&lt; endl;</pre><div class="lab">Answer</div><pre class="ok">Abebe Kebede 12
+Keb 1
+abebe</pre><p><code>t</code> is an independent copy, so changing <code>t[0]</code> does not change <code>s</code>. <code>find</code> gives the index of the first <code>be</code>, which is 1. Upper and lower case letters are different characters.</p></div><div class="ex debug" id="q35"><h3>Q#35. Find and fix the bugs: Using string variables<span class="tag medium">Medium</span></h3><div class="sns two"><div><p><b>(a)</b> Two literals cannot be joined with <code>+</code>. At least one side must be a string variable.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">string s = "Good ";
+s = s + "morning";</pre></div></div><div><p><b>(b)</b> A text needs double quotes.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">string s = "Adama";</pre></div></div><div><p><b>(c)</b> <code>cin &gt;&gt;</code> stops at the space, so only <code>Sara</code> is stored.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">string name;
+getline(cin, name);</pre></div></div><div><p><b>(d)</b> <code>find</code> gives index 0, and 0 means false, so nothing is printed. Compare with <code>string::npos</code>.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">string s = "Adama";
+if (s.find("Ad") != string::npos)
+    cout &lt;&lt; "Found";</pre></div></div><div><p><b>(e)</b> The last index is <code>s.length() - 1</code>, which is 4.</p><div class="sn"><div class="lab">Corrected</div><pre class="ok">string s = "Adama";
+for (int i = 0; i &lt; 5; i++)
+    s[i] = '*';</pre></div></div></div></div><div class="ex write" id="q36"><h3>Q#36. Telephone number<span class="tag medium">Medium</span></h3><div class="pr"><div><div class="lab">Program</div><pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cctype&gt;
+using namespace std;
+
+int main() {
+    string phone, digits = "";
+    cout &lt;&lt; "Telephone number: ";
+    getline(cin, phone);
+
+    int length = phone.length();
+    for (int i = 0; i &lt; length; i++)
+        if (isdigit(phone[i]))
+            digits += phone[i];
+
+    if (digits.length() == 10) {
+        cout &lt;&lt; "Area code: " &lt;&lt; digits.substr(0, 3) &lt;&lt; endl;
+        cout &lt;&lt; "Number: " &lt;&lt; digits.substr(3, 7) &lt;&lt; endl;
+    }
+    else
+        cout &lt;&lt; "Not valid" &lt;&lt; endl;
+    return 0;
+}</pre></div><div><div class="lab">Sample run</div><pre>Telephone number: (011) 551-7700
+Area code: 011
+Number: 5517700</pre></div></div></div><div class="ex write" id="q37"><h3>Q#37. Class results<span class="tag hard">Hard</span></h3><div class="pr"><div><div class="lab">Program</div><pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    const int LENGTH = 3;
+    string names[LENGTH];
+    double marks[LENGTH], total = 0;
+    for (int i = 0; i &lt; LENGTH; i++) {
+        cout &lt;&lt; "Name: ";
+        getline(cin, names[i]);
+        cout &lt;&lt; "Mark: ";
+        cin &gt;&gt; marks[i];
+        cin.ignore(100, '\n');          // remove the newline
+        total += marks[i];
+    }
+
+    int best = 0;
+    for (int i = 0; i &lt; LENGTH; i++) {
+        char grade;
+        if (marks[i] &gt;= 85)
+            grade = 'A';
+        else if (marks[i] &gt;= 70)
+            grade = 'B';
+        else if (marks[i] &gt;= 50)
+            grade = 'C';
+        else
+            grade = 'F';
+        cout &lt;&lt; names[i] &lt;&lt; ": " &lt;&lt; grade &lt;&lt; endl;
+        if (marks[i] &gt; marks[best])
+            best = i;
+    }
+
+    cout &lt;&lt; "Best: " &lt;&lt; names[best] &lt;&lt; endl;
+    cout &lt;&lt; "Above average: ";
+    for (int i = 0; i &lt; LENGTH; i++)
+        if (marks[i] &gt; total / LENGTH)
+            cout &lt;&lt; names[i] &lt;&lt; ", ";
+    cout &lt;&lt; endl;
+    return 0;
+}</pre></div><div><div class="lab">Sample run</div><pre>Name: Sara Ali
+Mark: 90
+Name: Abel Tesfaye
+Mark: 48
+Name: Hanna Girma
+Mark: 75
+Sara Ali: A
+Abel Tesfaye: F
+Hanna Girma: B
+Best: Sara Ali
+Above average: Sara Ali, Hanna Girma,</pre></div></div></div>
+</main>
+</body>
+</html>
