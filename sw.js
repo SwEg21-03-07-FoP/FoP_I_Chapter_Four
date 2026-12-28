@@ -6,8 +6,7 @@ const ASSETS_TO_CACHE = [
   './index.html',
   './Chapter_Four_Lecture_Note.html'
   './Ch4_Revision_Quiz_MCQ.html'
-  '../#.html'
-  './#.html'
+  './Ch4_Worksheet_Based_Exercises.html'
 ];
 // 1. Install: Download and cache all pages upfront
 self.addEventListener('install', (event) => {
